@@ -54,9 +54,9 @@ function PantheonFallback() {
 
 const STAGE_CAMERA: Record<SceneStage, { pos: [number, number, number]; look: [number, number, number] }> = {
   hero: { pos: [0, 0.75, 6.8], look: [0, 0.15, 0] },
-  epictetus: { pos: [-1.15, 0.65, 5.4], look: [0, 0.25, 0] },
-  seneca: { pos: [1.1, 0.9, 5.5], look: [0, 0.25, 0] },
-  marcus: { pos: [0, 1.05, 5.1], look: [0, 0.3, 0] },
+  epictetus: { pos: [0, 0.72, 5.45], look: [0, 0.2, 0] },
+  seneca: { pos: [0, 0.78, 5.45], look: [0, 0.2, 0] },
+  marcus: { pos: [0, 0.75, 5.35], look: [0, 0.2, 0] },
   practice: { pos: [0, 0.55, 7.6], look: [0, 0.1, 0] },
 };
 
@@ -173,7 +173,7 @@ export function PantheonScene() {
           <fog attach="fog" args={['#0A0A09', 7, 20]} />
 
           {/* Chiaroscuro Lighting Rig */}
-          <ambientLight intensity={0.18} color="#928B7E" />
+          <ambientLight intensity={0.26} color="#928B7E" />
           <spotLight
             position={[1.4, 8.5, 1.2]}
             angle={0.42}
@@ -184,6 +184,7 @@ export function PantheonScene() {
             shadow-mapSize-width={1024}
             shadow-mapSize-height={1024}
           />
+          <directionalLight position={[2.5, 3.2, 4.5]} intensity={1.35} color="#EFE7D8" />
           <directionalLight position={[4, 2, -4]} intensity={0.75} color="#D8DEE9" />
           <StageAccentLight />
           <TorchLight />

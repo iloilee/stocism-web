@@ -2,7 +2,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
-import { sceneState, type SceneStage } from '../sceneState';
+import { getStageOffsetX, sceneState, type SceneStage } from '../sceneState';
 
 type PhilosopherKey = 'epictetus' | 'seneca' | 'marcus';
 
@@ -158,9 +158,9 @@ export function MythicPedestal() {
     });
     const sculptMarble = new THREE.MeshStandardMaterial({
       map: marbleTexture,
-      color: new THREE.Color('#575046'),
-      roughness: 0.46,
-      metalness: 0.06,
+      color: new THREE.Color('#8A8072'),
+      roughness: 0.48,
+      metalness: 0.08,
     });
     const bronze = new THREE.MeshStandardMaterial({
       color: new THREE.Color('#C8A96A'),
@@ -209,13 +209,17 @@ export function MythicPedestal() {
       setActiveStageSnap(stage);
     }
 
-    // Clamped dignified pointer parallax on pedestal root
+    // Clamped dignified pointer parallax + horizontal stage framing on pedestal root
     if (rootRef.current) {
       const targetRotY = sceneState.pointerX * 0.14;
       const targetRotX = -sceneState.pointerY * 0.05;
       const damp = 1 - Math.exp(-3.5 * dt);
       rootRef.current.rotation.y += (targetRotY - rootRef.current.rotation.y) * damp;
       rootRef.current.rotation.x += (targetRotX - rootRef.current.rotation.x) * damp;
+
+      const targetX = getStageOffsetX(stage);
+      rootRef.current.position.x +=
+        (targetX - rootRef.current.position.x) * (1 - Math.exp(-3.2 * dt));
     }
 
     // Armillary Sphere golden-ratio rotation

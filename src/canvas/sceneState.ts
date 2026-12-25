@@ -8,6 +8,21 @@ export const STAGE_ACCENTS: Record<SceneStage, string> = {
   practice: '#C8A96A',
 };
 
+export const STAGE_OFFSET_X: Record<SceneStage, number> = {
+  hero: 0,
+  epictetus: 1.55,
+  seneca: -1.55,
+  marcus: 1.55,
+  practice: 0,
+};
+
+export function getStageOffsetX(stage: SceneStage): number {
+  if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+    return 0;
+  }
+  return STAGE_OFFSET_X[stage];
+}
+
 export interface SceneRuntimeState {
   scrollProgress: number;
   activeStage: SceneStage;

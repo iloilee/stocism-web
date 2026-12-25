@@ -1,7 +1,7 @@
 import { createElement, useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { STAGE_ACCENTS, sceneState } from '../sceneState';
+import { STAGE_ACCENTS, getStageOffsetX, sceneState } from '../sceneState';
 
 const GOD_RAY_VERT = /* glsl */ `
   varying vec2 vUv;
@@ -87,6 +87,7 @@ export function PantheonGodRay() {
   );
   const material = useMemo(() => createGodRayMaterial(STAGE_ACCENTS.hero), []);
   const matRef = useRef(material);
+  const meshRef = useRef<THREE.Mesh>(null);
   matRef.current = material;
 
   useEffect(() => {
@@ -102,12 +103,19 @@ export function PantheonGodRay() {
     mat.uniforms.uTime.value += dt;
     targetColor.set(STAGE_ACCENTS[sceneState.activeStage]);
     (mat.uniforms.uColor.value as THREE.Color).lerp(targetColor, 1 - Math.exp(-2.2 * dt));
+
+    if (meshRef.current) {
+      const targetX = getStageOffsetX(sceneState.activeStage) + 0.55;
+      meshRef.current.position.x +=
+        (targetX - meshRef.current.position.x) * (1 - Math.exp(-3.0 * dt));
+    }
   });
 
   return createElement('mesh', {
+    ref: meshRef,
     geometry,
     material,
-    position: [0.7, 3.6, -1.1],
+    position: [0.55, 3.6, -1.1],
     rotation: [0.08, 0, -0.18],
     renderOrder: 1,
   });
