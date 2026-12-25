@@ -81,6 +81,9 @@ interface LoadedBustProps {
 
 function LoadedBust({ url, marbleMaterial }: LoadedBustProps) {
   const { scene } = useGLTF(url);
+  const groupRef = useRef<THREE.Group>(null);
+  const elapsedRef = useRef(0);
+
   const cloned = useMemo(() => {
     const copy = scene.clone(true);
     copy.traverse((child) => {
@@ -94,7 +97,19 @@ function LoadedBust({ url, marbleMaterial }: LoadedBustProps) {
     return copy;
   }, [scene, marbleMaterial]);
 
-  return <primitive object={cloned} position={[0, 0.55, 0]} scale={1.15} />;
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+    elapsedRef.current += dt;
+    if (groupRef.current) {
+      groupRef.current.rotation.y = Math.sin(elapsedRef.current * 0.35) * 0.14;
+    }
+  });
+
+  return (
+    <group ref={groupRef} position={[0, -0.94, 0]}>
+      <primitive object={cloned} />
+    </group>
+  );
 }
 
 export function MythicPedestal() {
@@ -141,6 +156,12 @@ export function MythicPedestal() {
       roughness: 0.42,
       metalness: 0.08,
     });
+    const sculptMarble = new THREE.MeshStandardMaterial({
+      map: marbleTexture,
+      color: new THREE.Color('#575046'),
+      roughness: 0.46,
+      metalness: 0.06,
+    });
     const bronze = new THREE.MeshStandardMaterial({
       color: new THREE.Color('#C8A96A'),
       roughness: 0.28,
@@ -166,13 +187,14 @@ export function MythicPedestal() {
       roughness: 0.22,
       metalness: 0.35,
     });
-    return { marble, bronze, platinum, amber, obsidianCore };
+    return { marble, sculptMarble, bronze, platinum, amber, obsidianCore };
   }, [marbleTexture]);
 
   useEffect(() => {
     return () => {
       marbleTexture.dispose();
       materials.marble.dispose();
+      materials.sculptMarble.dispose();
       materials.bronze.dispose();
       materials.platinum.dispose();
       materials.amber.dispose();
@@ -266,7 +288,7 @@ export function MythicPedestal() {
       {/* Optional real .glb bust when placed in public/models/ */}
       {activeGlbKey && (
         <Suspense fallback={null}>
-          <LoadedBust url={MODEL_PATHS[activeGlbKey]} marbleMaterial={materials.marble} />
+          <LoadedBust url={MODEL_PATHS[activeGlbKey]} marbleMaterial={materials.sculptMarble} />
         </Suspense>
       )}
 
