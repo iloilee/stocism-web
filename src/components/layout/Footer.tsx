@@ -1,44 +1,35 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 
 export function Footer() {
-  const [audioOn, setAudioOn] = useState(false);
+  const [audioOn, setAudioOn] = useState(true);
   const ctxRef = useRef<AudioContext | null>(null);
   const gainRef = useRef<GainNode | null>(null);
+  const userMutedRef = useRef(false);
 
-  useEffect(() => {
-    return () => {
-      if (ctxRef.current) {
-        ctxRef.current.close().catch(() => {});
-        ctxRef.current = null;
-      }
-    };
+  const stopAmbientSound = useCallback(() => {
+    if (gainRef.current && ctxRef.current) {
+      const now = ctxRef.current.currentTime;
+      gainRef.current.gain.cancelScheduledValues(now);
+      gainRef.current.gain.linearRampToValueAtTime(0.0001, now + 0.3);
+    }
+    const ctxToClose = ctxRef.current;
+    ctxRef.current = null;
+    gainRef.current = null;
+    if (ctxToClose) {
+      window.setTimeout(() => {
+        ctxToClose.close().catch(() => {});
+      }, 350);
+    }
   }, []);
 
-  const toggleAmbientSound = async () => {
-    if (audioOn) {
-      if (gainRef.current && ctxRef.current) {
-        const now = ctxRef.current.currentTime;
-        gainRef.current.gain.cancelScheduledValues(now);
-        gainRef.current.gain.linearRampToValueAtTime(0.0001, now + 0.4);
-      }
-      window.setTimeout(() => {
-        ctxRef.current?.close().catch(() => {});
-        ctxRef.current = null;
-        gainRef.current = null;
-      }, 450);
-      setAudioOn(false);
-      return;
-    }
-
+  const startAmbientSound = useCallback(async () => {
+    if (ctxRef.current || userMutedRef.current) return;
     try {
       const AudioCtx =
         window.AudioContext ||
         (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       const ctx = new AudioCtx();
-      if (ctx.state === 'suspended') {
-        await ctx.resume();
-      }
 
       // Generate 4 seconds of soft brown noise (temple wind)
       const bufferSize = ctx.sampleRate * 4;
@@ -62,7 +53,6 @@ export function Footer() {
 
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 1.2);
 
       source.connect(filter);
       filter.connect(gain);
@@ -71,9 +61,61 @@ export function Footer() {
 
       ctxRef.current = ctx;
       gainRef.current = gain;
-      setAudioOn(true);
+
+      if (ctx.state === 'suspended') {
+        await ctx.resume().catch(() => {});
+      }
+
+      if (ctx.state === 'running' && !userMutedRef.current) {
+        gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 1.2);
+      }
     } catch {
+      // Ignore Web Audio errors on restricted devices
+    }
+  }, []);
+
+  useEffect(() => {
+    startAmbientSound();
+
+    const unlock = async () => {
+      if (userMutedRef.current) return;
+      if (!ctxRef.current) {
+        await startAmbientSound();
+      }
+      const ctx = ctxRef.current;
+      const gain = gainRef.current;
+      if (ctx && gain && ctx.state === 'suspended') {
+        try {
+          await ctx.resume();
+          gain.gain.cancelScheduledValues(ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 1.0);
+        } catch {
+          // Ignore resume error
+        }
+      }
+    };
+
+    window.addEventListener('pointerdown', unlock, { passive: true });
+    window.addEventListener('keydown', unlock, { passive: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+      ctxRef.current?.close().catch(() => {});
+      ctxRef.current = null;
+      gainRef.current = null;
+    };
+  }, [startAmbientSound]);
+
+  const toggleAmbientSound = async () => {
+    if (audioOn) {
+      userMutedRef.current = true;
+      stopAmbientSound();
       setAudioOn(false);
+    } else {
+      userMutedRef.current = false;
+      setAudioOn(true);
+      await startAmbientSound();
     }
   };
 
