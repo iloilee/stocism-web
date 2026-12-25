@@ -65,14 +65,14 @@ export function ThreePillarsScroll() {
               }`}
             >
               <div className="basalt-surface w-full max-w-xl p-7 sm:p-10">
-                <div className="flex items-center justify-between gap-4 border-b border-bronze/15 pb-4">
+                <div className="flex flex-col gap-1.5 border-b border-bronze/15 pb-4">
                   <span
-                    className="font-mono text-xs tracking-[0.26em] uppercase"
+                    className="whitespace-nowrap font-mono text-xs tracking-[0.2em] uppercase"
                     style={{ color: pillar.accent }}
                   >
                     TRỤ {pillar.roman} · {pillar.years}
                   </span>
-                  <span className="font-mono text-[11px] tracking-wider text-limestone uppercase">
+                  <span className="font-mono text-[11px] tracking-[0.12em] text-limestone uppercase">
                     {pillar.work}
                   </span>
                 </div>
