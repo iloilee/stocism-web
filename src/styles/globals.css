@@ -63,3 +63,28 @@
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(200, 169, 106, 0.16);
 }
+
+@keyframes stoa-dissolve {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+    color: #928B7E;
+  }
+  50% {
+    opacity: 0.6;
+    color: #E6C27A;
+    border-color: rgba(230, 194, 122, 0.5);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.96);
+    filter: blur(4px);
+  }
+}
+
+.stoa-dissolve-item {
+  animation: stoa-dissolve 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}

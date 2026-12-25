@@ -11,11 +11,25 @@ import { Footer } from './components/layout/Footer';
 import { HeroPantheon } from './components/sections/HeroPantheon';
 import { ThreePillarsScroll } from './components/sections/ThreePillarsScroll';
 import { VirtuesLibrary } from './components/sections/VirtuesLibrary';
+import { CouncilOfThree } from './components/tools/CouncilOfThree';
+import { DichotomySorter } from './components/tools/DichotomySorter';
+import { MementoMoriGrid } from './components/tools/MementoMoriGrid';
+import { InnerCitadelJournal } from './components/tools/InnerCitadelJournal';
 
 gsap.registerPlugin(ScrollTrigger);
 
+type PracticeTab = 'council' | 'dichotomy' | 'memento' | 'journal';
+
+const PRACTICE_TABS: Array<{ id: PracticeTab; roman: string; label: string }> = [
+  { id: 'council', roman: 'I', label: 'Hội Đồng Tam Trụ' },
+  { id: 'dichotomy', roman: 'II', label: 'Lưỡng Phân Kiểm Soát' },
+  { id: 'memento', roman: 'III', label: 'Lịch Memento Mori' },
+  { id: 'journal', roman: 'IV', label: 'Nhật Ký Thành Trì' },
+];
+
 export default function App() {
   const [preloaderDone, setPreloaderDone] = useState(false);
+  const [activeTab, setActiveTab] = useState<PracticeTab>('council');
 
   const handlePreloaderComplete = useCallback(() => {
     setPreloaderDone(true);
@@ -95,22 +109,52 @@ export default function App() {
         <HeroPantheon ready={preloaderDone} />
         <ThreePillarsScroll />
 
-        {/* Phase 3B Practice Sanctuary Anchor */}
+        {/* Practice Sanctuary — 4 Interactive Stoic Modules */}
         <section
           id="thuc-hanh"
           className="relative z-10 mx-auto max-w-6xl px-6 py-24 sm:py-32"
         >
-          <div className="basalt-surface mx-auto max-w-3xl p-10 text-center">
+          <header className="mx-auto max-w-2xl text-center">
             <p className="font-mono text-xs tracking-[0.3em] text-bronze uppercase">
               PHÒNG THỰC HÀNH KHẮC KỶ
             </p>
-            <h2 className="mt-4 font-display text-3xl font-medium tracking-[0.14em] text-alabaster uppercase sm:text-4xl">
+            <h2 className="mt-4 font-display text-3xl font-medium tracking-[0.14em] text-alabaster uppercase sm:text-5xl">
               Rèn Luyện Thành Trì Nội Tâm
             </h2>
-            <p className="mt-4 font-serif text-base leading-relaxed text-limestone">
-              Bốn công cụ thực hành tương tác (Hội đồng Tam Trụ, Lưỡng phân Kiểm soát,
-              Lịch Memento Mori 4.160 tuần và Nhật ký Thành Trì Nội Tâm) sẽ được lắp đặt tại đây ở Phase 3B.
-            </p>
+          </header>
+
+          {/* 4-Tab Bar */}
+          <div
+            role="tablist"
+            aria-label="Công cụ thực hành Khắc Kỷ"
+            className="mt-10 flex flex-wrap items-center justify-center gap-2.5"
+          >
+            {PRACTICE_TABS.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  aria-selected={isActive}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`cursor-pointer border px-5 py-2.5 font-mono text-xs tracking-[0.16em] uppercase transition-colors duration-300 ${
+                    isActive
+                      ? 'border-bronze bg-bronze/15 text-torch'
+                      : 'border-bronze/20 bg-basalt/70 text-limestone hover:border-bronze/50 hover:text-alabaster'
+                  }`}
+                >
+                  {tab.roman}. {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-10">
+            {activeTab === 'council' && <CouncilOfThree />}
+            {activeTab === 'dichotomy' && <DichotomySorter />}
+            {activeTab === 'memento' && <MementoMoriGrid />}
+            {activeTab === 'journal' && <InnerCitadelJournal />}
           </div>
         </section>
 
