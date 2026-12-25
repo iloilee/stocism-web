@@ -110,7 +110,7 @@ export function DichotomySorter() {
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Nhập nỗi lo hoặc sự việc đang chiếm lấy tâm trí bạn..."
-          className="flex-1 border border-bronze/20 bg-obsidian/80 px-4 py-2.5 font-serif text-sm text-alabaster placeholder:text-limestone/60 focus:border-bronze focus:outline-none"
+          className="flex-1 border border-bronze/20 bg-obsidian/80 px-4 py-2.5 font-serif text-sm text-alabaster placeholder:text-limestone/85 focus:border-bronze focus:outline-none"
         />
 
         <div className="flex items-center gap-2">
@@ -142,7 +142,7 @@ export function DichotomySorter() {
             <h3 className="font-display text-2xl font-medium tracking-[0.08em] text-torch uppercase">
               Trong Tầm Kiểm Soát
             </h3>
-            <span className="font-mono text-xs text-bronze">
+            <span className="font-mono text-xs tabular-nums text-bronze">
               {inControlItems.length}
             </span>
           </div>
@@ -195,7 +195,7 @@ export function DichotomySorter() {
               <h3 className="font-display text-2xl font-medium tracking-[0.08em] text-alabaster/80 uppercase">
                 Ngoài Tầm Kiểm Soát
               </h3>
-              <span className="font-mono text-xs text-limestone">
+              <span className="font-mono text-xs tabular-nums text-limestone">
                 {outControlItems.length}
               </span>
             </div>

@@ -39,6 +39,26 @@
     color: #EAE4D6;
   }
 
+  input,
+  textarea {
+    caret-color: #E6C27A;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #C8A96A;
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
   ::-webkit-scrollbar {
     width: 6px;
   }
@@ -58,10 +78,11 @@
 }
 
 .basalt-surface {
-  background-color: rgba(20, 19, 17, 0.72);
+  background-color: rgba(20, 19, 17, 0.82);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(200, 169, 106, 0.16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
 @keyframes stoa-dissolve {

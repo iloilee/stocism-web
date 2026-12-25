@@ -166,7 +166,7 @@ export function MementoMoriGrid() {
           <p className="font-mono text-[11px] tracking-[0.2em] text-limestone uppercase">
             Tuần đã sống
           </p>
-          <p className="mt-1 font-mono text-2xl text-bronze">
+          <p className="mt-1 font-mono text-2xl tabular-nums text-bronze">
             {stats.lived.toLocaleString('vi-VN')}
           </p>
         </div>
@@ -175,7 +175,7 @@ export function MementoMoriGrid() {
           <p className="font-mono text-[11px] tracking-[0.2em] text-limestone uppercase">
             Tuần còn lại (80 năm)
           </p>
-          <p className="mt-1 font-mono text-2xl text-alabaster">
+          <p className="mt-1 font-mono text-2xl tabular-nums text-alabaster">
             {stats.remaining.toLocaleString('vi-VN')}
           </p>
         </div>
@@ -184,7 +184,7 @@ export function MementoMoriGrid() {
           <p className="font-mono text-[11px] tracking-[0.2em] text-limestone uppercase">
             Hành trình đã qua
           </p>
-          <p className="mt-1 font-mono text-2xl text-torch">
+          <p className="mt-1 font-mono text-2xl tabular-nums text-torch">
             {stats.percent.toFixed(1)}%
           </p>
         </div>

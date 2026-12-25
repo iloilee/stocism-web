@@ -197,7 +197,7 @@ export function InnerCitadelJournal() {
                   value={answers[index]}
                   onChange={(e) => handleAnswerChange(index, e.target.value)}
                   placeholder="Viết xuống suy ngẫm chân thực của bạn..."
-                  className="mt-2.5 w-full resize-y border border-bronze/20 bg-obsidian/75 p-3.5 font-serif text-sm leading-relaxed text-alabaster placeholder:text-limestone/50 focus:border-bronze focus:outline-none"
+                  className="mt-2.5 w-full resize-y border border-bronze/20 bg-obsidian/75 p-3.5 font-serif text-sm leading-relaxed text-alabaster placeholder:text-limestone/85 focus:border-bronze focus:outline-none"
                 />
               </div>
             );
