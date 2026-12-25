@@ -144,11 +144,11 @@ export function MementoMoriGrid() {
       </p>
 
       {/* Controls & Stats */}
-      <div className="basalt-surface mx-auto mt-8 grid max-w-4xl gap-6 p-6 sm:grid-cols-4 sm:items-center">
+      <div className="basalt-surface mx-auto mt-8 grid max-w-4xl gap-6 p-6 md:grid-cols-4 md:items-center">
         <div>
           <label
             htmlFor="memento-birthdate"
-            className="block font-mono text-[11px] tracking-[0.2em] text-limestone uppercase"
+            className="block whitespace-nowrap font-mono text-[11px] tracking-[0.14em] text-limestone uppercase"
           >
             Ngày sinh của bạn
           </label>
@@ -162,8 +162,8 @@ export function MementoMoriGrid() {
           />
         </div>
 
-        <div className="text-center sm:border-l sm:border-bronze/15 sm:pl-4">
-          <p className="font-mono text-[11px] tracking-[0.2em] text-limestone uppercase">
+        <div className="text-center md:border-l md:border-bronze/15 md:pl-4">
+          <p className="whitespace-nowrap font-mono text-[11px] tracking-[0.14em] text-limestone uppercase">
             Tuần đã sống
           </p>
           <p className="mt-1 font-mono text-2xl tabular-nums text-bronze">
@@ -171,17 +171,17 @@ export function MementoMoriGrid() {
           </p>
         </div>
 
-        <div className="text-center sm:border-l sm:border-bronze/15 sm:pl-4">
-          <p className="font-mono text-[11px] tracking-[0.2em] text-limestone uppercase">
-            Tuần còn lại (80 năm)
+        <div className="text-center md:border-l md:border-bronze/15 md:pl-4">
+          <p className="whitespace-nowrap font-mono text-[11px] tracking-[0.14em] text-limestone uppercase">
+            Tuần còn lại
           </p>
           <p className="mt-1 font-mono text-2xl tabular-nums text-alabaster">
             {stats.remaining.toLocaleString('vi-VN')}
           </p>
         </div>
 
-        <div className="text-center sm:border-l sm:border-bronze/15 sm:pl-4">
-          <p className="font-mono text-[11px] tracking-[0.2em] text-limestone uppercase">
+        <div className="text-center md:border-l md:border-bronze/15 md:pl-4">
+          <p className="whitespace-nowrap font-mono text-[11px] tracking-[0.14em] text-limestone uppercase">
             Hành trình đã qua
           </p>
           <p className="mt-1 font-mono text-2xl tabular-nums text-torch">
