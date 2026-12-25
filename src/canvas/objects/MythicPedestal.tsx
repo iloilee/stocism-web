@@ -76,11 +76,10 @@ function createDarkMarbleTexture(): THREE.CanvasTexture {
 
 interface LoadedBustProps {
   url: string;
-  material: THREE.MeshStandardMaterial;
-  baseRotationY?: number;
+  marbleMaterial: THREE.MeshStandardMaterial;
 }
 
-function LoadedBust({ url, material, baseRotationY = 0 }: LoadedBustProps) {
+function LoadedBust({ url, marbleMaterial }: LoadedBustProps) {
   const { scene } = useGLTF(url);
   const groupRef = useRef<THREE.Group>(null);
   const elapsedRef = useRef(0);
@@ -90,20 +89,19 @@ function LoadedBust({ url, material, baseRotationY = 0 }: LoadedBustProps) {
     copy.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
-        mesh.material = material;
+        mesh.material = marbleMaterial;
         mesh.castShadow = true;
         mesh.receiveShadow = true;
       }
     });
     return copy;
-  }, [scene, material]);
+  }, [scene, marbleMaterial]);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
     elapsedRef.current += dt;
     if (groupRef.current) {
-      groupRef.current.rotation.y =
-        baseRotationY + Math.sin(elapsedRef.current * 0.35) * 0.14;
+      groupRef.current.rotation.y = Math.sin(elapsedRef.current * 0.35) * 0.14;
     }
   });
 
@@ -164,12 +162,6 @@ export function MythicPedestal() {
       roughness: 0.48,
       metalness: 0.08,
     });
-    const imperialBronze = new THREE.MeshStandardMaterial({
-      map: marbleTexture,
-      color: new THREE.Color('#8C7B5C'),
-      roughness: 0.42,
-      metalness: 0.62,
-    });
     const bronze = new THREE.MeshStandardMaterial({
       color: new THREE.Color('#C8A96A'),
       roughness: 0.28,
@@ -195,7 +187,7 @@ export function MythicPedestal() {
       roughness: 0.22,
       metalness: 0.35,
     });
-    return { marble, sculptMarble, imperialBronze, bronze, platinum, amber, obsidianCore };
+    return { marble, sculptMarble, bronze, platinum, amber, obsidianCore };
   }, [marbleTexture]);
 
   useEffect(() => {
@@ -203,7 +195,6 @@ export function MythicPedestal() {
       marbleTexture.dispose();
       materials.marble.dispose();
       materials.sculptMarble.dispose();
-      materials.imperialBronze.dispose();
       materials.bronze.dispose();
       materials.platinum.dispose();
       materials.amber.dispose();
@@ -301,15 +292,7 @@ export function MythicPedestal() {
       {/* Optional real .glb bust when placed in public/models/ */}
       {activeGlbKey && (
         <Suspense fallback={null}>
-          <LoadedBust
-            url={MODEL_PATHS[activeGlbKey]}
-            material={
-              activeGlbKey === 'marcus'
-                ? materials.imperialBronze
-                : materials.sculptMarble
-            }
-            baseRotationY={activeGlbKey === 'marcus' ? -0.55 : 0}
-          />
+          <LoadedBust url={MODEL_PATHS[activeGlbKey]} marbleMaterial={materials.sculptMarble} />
         </Suspense>
       )}
 
