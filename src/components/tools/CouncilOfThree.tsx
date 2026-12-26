@@ -3,6 +3,12 @@ import { COUNCIL_SCENARIOS } from '../../data/councilScenarios';
 
 const PILLAR_META = [
   {
+    key: 'zeno' as const,
+    name: 'Zeno xứ Citium',
+    role: 'Thương Nhân · Khai Sinh Stoa',
+    accent: '#7FA69A',
+  },
+  {
     key: 'epictetus' as const,
     name: 'Epictetus',
     role: 'Người Nô Lệ · Chủ Quyền Ý Chí',
@@ -31,7 +37,7 @@ export function CouncilOfThree() {
     <div>
       <div className="text-center">
         <p className="font-serif text-base text-limestone">
-          Chọn một biến cố hiện đại để lắng nghe đối chiếu từ ba bậc thầy Khắc Kỷ:
+          Chọn một biến cố hiện đại để lắng nghe đối chiếu từ bốn bậc thầy Khắc Kỷ:
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
@@ -59,8 +65,8 @@ export function CouncilOfThree() {
         </p>
       </div>
 
-      {/* Three Engraved Stone Tablets */}
-      <div className="mt-10 grid gap-6 lg:grid-cols-3">
+      {/* Four Engraved Stone Tablets */}
+      <div className="mt-10 grid gap-6 md:grid-cols-2">
         {PILLAR_META.map((pillar) => {
           const entry = active[pillar.key];
           return (

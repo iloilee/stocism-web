@@ -87,7 +87,7 @@ export function HeroPantheon({ ready }: HeroPantheonProps) {
 
         <div className="hero-reveal mt-10">
           <a
-            href="#tam-tru"
+            href="#tu-tru"
             className="inline-flex items-center gap-3 border border-bronze/60 bg-obsidian/70 px-7 py-3.5 font-mono text-xs tracking-[0.22em] text-alabaster uppercase backdrop-blur-sm transition-all duration-500 hover:border-torch hover:bg-bronze/15 hover:text-torch"
           >
             <span>Bước vào Thành Trì</span>

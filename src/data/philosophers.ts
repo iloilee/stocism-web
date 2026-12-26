@@ -1,7 +1,7 @@
 import type { SceneStage } from '../canvas/sceneState';
 
 export interface PhilosopherPillar {
-  id: Extract<SceneStage, 'epictetus' | 'seneca' | 'marcus'>;
+  id: Extract<SceneStage, 'zeno' | 'epictetus' | 'seneca' | 'marcus'>;
   roman: string;
   name: string;
   years: string;
@@ -15,8 +15,26 @@ export interface PhilosopherPillar {
 
 export const PHILOSOPHERS: PhilosopherPillar[] = [
   {
-    id: 'epictetus',
+    id: 'zeno',
     roman: 'I',
+    name: 'Zeno xứ Citium',
+    years: '334 – 262 TCN',
+    archetype: 'Người Khai Sinh Hành Lang Stoa · Thương Nhân Trắng Tay',
+    accent: '#7FA69A',
+    work: 'Stoa Poikile (Hành Lang Đa Sắc · Athens)',
+    biography:
+      'Từng là một thương nhân Phoenicia giàu có, Zeno bị đắm tàu mất sạch gia sản và dạt vào Athens. Chính biến cố trắng tay đó đã đưa ông đến với triết học, để rồi tại hành lang đa sắc Stoa Poikile, ông khai sinh Chủ nghĩa Khắc Kỷ — đặt nền móng cho một trường phái tồn tại hơn năm thế kỷ.',
+    principles: [
+      'Sống thuận theo tự nhiên (Secundum Naturam): Hòa hợp lý trí cá nhân với trật tự vận hành của vũ trụ.',
+      'Dòng chảy êm đềm của đời sống (Euroia Biou): Hạnh phúc đích thực đến từ sự an nhiên nội tại, không lệ thuộc vào của cải hay vận may.',
+      'Đặt nền móng Tứ Đức: Trí Tuệ, Dũng Cảm, Công Lý và Tiết Độ là điều thiện duy nhất đủ để con người sống trọn vẹn.',
+    ],
+    quote:
+      'Ta đã có một chuyến hải trình may mắn khi con tàu bị đắm.',
+  },
+  {
+    id: 'epictetus',
+    roman: 'II',
     name: 'Epictetus',
     years: '50 – 135 SCN',
     archetype: 'Người Nô Lệ · Tự Do Tuyệt Đối',
@@ -34,7 +52,7 @@ export const PHILOSOPHERS: PhilosopherPillar[] = [
   },
   {
     id: 'seneca',
-    roman: 'II',
+    roman: 'III',
     name: 'Lucius Annaeus Seneca',
     years: '4 TCN – 65 SCN',
     archetype: 'Chính Khách · Làm Chủ Thời Gian',
@@ -52,7 +70,7 @@ export const PHILOSOPHERS: PhilosopherPillar[] = [
   },
   {
     id: 'marcus',
-    roman: 'III',
+    roman: 'IV',
     name: 'Marcus Aurelius',
     years: '121 – 180 SCN',
     archetype: 'Hoàng Đế · Bổn Phận & Khiêm Nhường',

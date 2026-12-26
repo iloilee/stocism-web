@@ -9,6 +9,7 @@ export interface CouncilScenario {
   roman: string;
   title: string;
   context: string;
+  zeno: PhilosopherCounsel;
   epictetus: PhilosopherCounsel;
   seneca: PhilosopherCounsel;
   marcus: PhilosopherCounsel;
@@ -20,6 +21,12 @@ export const COUNCIL_SCENARIOS: CouncilScenario[] = [
     roman: 'I',
     title: 'Bị chỉ trích bất công',
     context: 'Khi nỗ lực của bạn bị phán xét sai lệch hoặc lời nói ác ý nhắm vào danh dự cá nhân.',
+    zeno: {
+      counsel:
+        'Tự nhiên ban cho ta hai tai nhưng chỉ một cái miệng để lắng nghe nhiều hơn nói. Khi bị chỉ trích, hãy im lặng soi xét xem có hạt chân lý nào trong lời đối phương không; phần ác ý còn lại hãy để trôi qua như gió thổi ngang hành lang Stoa.',
+      quote: 'Chúng ta có hai tai và một miệng là để nghe gấp đôi nói.',
+      citation: 'Diogenes Laertius · Quyển VII',
+    },
     epictetus: {
       counsel:
         'Lời chỉ trích của người khác nằm ngoài quyền kiểm soát của bạn. Nếu họ nói đúng về một khuyết điểm, hãy cảm ơn và sửa mình; nếu họ nói sai, đó là sự nhầm lẫn của họ, không phải vết nhơ của bạn.',
@@ -44,6 +51,12 @@ export const COUNCIL_SCENARIOS: CouncilScenario[] = [
     roman: 'II',
     title: 'Lo âu về tương lai',
     context: 'Khi tâm trí bị kéo về những kịch bản bất trắc chưa xảy ra và cảm giác bất an kéo dài.',
+    zeno: {
+      counsel:
+        'Lo âu sinh ra khi ta chống lại dòng chảy tự nhiên của sự việc. Hạnh phúc là dòng chảy êm đềm (Euroia Biou): hãy buông bỏ nhu cầu kiểm soát ngày mai và giữ cho phán đoán ngay lúc này được sáng suốt.',
+      quote: 'Hạnh phúc là dòng chảy êm đềm của đời sống.',
+      citation: 'Stobaeus · Eclogae II',
+    },
     epictetus: {
       counsel:
         'Hãy tách biệt điều gì đang ở đây ngay lúc này với điều chỉ tồn tại trong tưởng tượng. Bạn chỉ có thể hành động ở hiện tại; tương lai không nằm trong tay bạn.',
@@ -68,6 +81,12 @@ export const COUNCIL_SCENARIOS: CouncilScenario[] = [
     roman: 'III',
     title: 'Trì hoãn & Lãng phí thời gian',
     context: 'Khi biết việc cần làm nhưng cứ chần chừ, để ngày tháng trôi qua trong sự xao nhãng.',
+    zeno: {
+      counsel:
+        'Trượt chân còn dễ sửa hơn lỡ lời hay lãng phí một ngày. Không có sự mất mát nào khó bù đắp bằng thời gian đã trôi qua; hãy đặt tay vào việc ngay trước khi thói quen trì hoãn bén rễ.',
+      quote: 'Không có gì quý giá hơn thời gian, nhưng ta lại dễ dàng để mất nó nhất.',
+      citation: 'Diogenes Laertius · Quyển VII',
+    },
     epictetus: {
       counsel:
         'Bạn còn định trì hoãn đến bao giờ mới coi mình xứng đáng với những nguyên tắc cao đẹp nhất? Lý trí đã chỉ ra con đường — bước đi hay không là lựa chọn ngay giây phút này.',
@@ -92,6 +111,12 @@ export const COUNCIL_SCENARIOS: CouncilScenario[] = [
     roman: 'IV',
     title: 'Mất mát & Nghịch cảnh',
     context: 'Khi biến cố ập đến bất ngờ: thất bại, đổ vỡ hoặc mất đi điều ta từng gắn bó sâu sắc.',
+    zeno: {
+      counsel:
+        'Ta từng mất sạch gia sản giữa biển khơi và dạt vào Athens tay trắng, nhưng chính con tàu đắm ấy đã đưa ta tới triết học. Đừng chỉ nhìn vào thứ sóng dữ cuốn đi — hãy nhìn con người mà nghịch cảnh đang rèn nên.',
+      quote: 'Ta đã có một chuyến hải trình may mắn khi con tàu bị đắm.',
+      citation: 'Diogenes Laertius · Quyển VII',
+    },
     epictetus: {
       counsel:
         'Mọi thứ bên ngoài — tài sản, địa vị, thậm chí thân thể — đều là những món đồ ta chỉ được mượn tạm từ vũ trụ. Khi chúng rời đi, đừng nói "ta đã mất", hãy nói "ta đã trả lại".',
@@ -116,6 +141,12 @@ export const COUNCIL_SCENARIOS: CouncilScenario[] = [
     roman: 'V',
     title: 'Áp lực công việc & Kỳ vọng',
     context: 'Khi trách nhiệm chồng chất, nhiều người đòi hỏi và tâm trí có nguy cơ kiệt sức.',
+    zeno: {
+      counsel:
+        'Đích đến của đời người không phải sự bận rộn vô tận, mà là sống thuận theo tự nhiên và giữ Tứ Đức trọn vẹn. Khi áp lực dâng cao, hãy thu gọn ham muốn và làm tròn bổn phận trước mắt với sự điềm đạm.',
+      quote: 'Mục tiêu tối hậu của cuộc sống là sống thuận theo tự nhiên, tức là sống thuận theo đức hạnh.',
+      citation: 'Diogenes Laertius · Quyển VII',
+    },
     epictetus: {
       counsel:
         'Hãy phân biệt rạch ròi giữa nỗ lực hết mình và kết quả cuối cùng. Bạn chịu trách nhiệm về sự chuẩn bị và tính chính trực của mình; kết quả còn phụ thuộc vào vô số yếu tố ngoài tầm tay.',
@@ -140,6 +171,12 @@ export const COUNCIL_SCENARIOS: CouncilScenario[] = [
     roman: 'VI',
     title: 'So sánh & Đố kỵ',
     context: 'Khi thấy người khác thành công hơn, được tán dương hơn và lòng tự tôn bắt đầu dao động.',
+    zeno: {
+      counsel:
+        'Của cải, danh tiếng hay địa vị chỉ là những điều trung tính — không làm ta cao quý hơn cũng chẳng làm ta thấp kém đi. Thứ duy nhất đáng giữ là nhân cách công chính và tâm trí tự chủ.',
+      quote: 'Đức hạnh tự thân nó đã đủ cho hạnh phúc.',
+      citation: 'Diogenes Laertius · Quyển VII',
+    },
     epictetus: {
       counsel:
         'Mọi danh vọng hay tài sản đều có cái giá của nó: sự nịnh bợ, đánh đổi tự do hoặc đánh mất giấc ngủ. Nếu bạn không chịu trả cái giá đó, đừng ghen tị với phần thưởng của họ.',

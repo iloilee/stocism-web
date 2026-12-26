@@ -36,19 +36,19 @@ export function ThreePillarsScroll() {
 
   return (
     <section
-      id="tam-tru"
+      id="tu-tru"
       ref={sectionRef}
       className="relative z-10 mx-auto max-w-6xl px-6 py-24 sm:py-32"
     >
       <header className="mx-auto max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.3em] text-bronze uppercase">
-          TAM TRỤ NHÂN SINH
+          TỨ TRỤ NHÂN SINH
         </p>
         <h2 className="mt-4 font-display text-3xl font-medium tracking-[0.14em] text-alabaster uppercase sm:text-5xl">
-          Nô Lệ · Chính Khách · Hoàng Đế
+          Thương Nhân · Nô Lệ · Chính Khách · Hoàng Đế
         </h2>
         <p className="mt-4 font-serif text-base leading-relaxed text-limestone sm:text-lg">
-          Ba thân phận đối lập nhất của thế giới cổ đại, nhưng cùng hội tụ tại một chân lý duy nhất:
+          Bốn thân phận trọn vẹn của đời người trong thế giới cổ đại, cùng hội tụ tại một chân lý duy nhất:
           tự do đích thực nằm ở chủ quyền của tâm trí.
         </p>
       </header>

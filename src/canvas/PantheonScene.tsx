@@ -54,6 +54,7 @@ function PantheonFallback() {
 
 const STAGE_CAMERA: Record<SceneStage, { pos: [number, number, number]; look: [number, number, number] }> = {
   hero: { pos: [0, 0.75, 6.8], look: [0, 0.15, 0] },
+  zeno: { pos: [0, 0.74, 5.45], look: [0, 0.2, 0] },
   epictetus: { pos: [0, 0.72, 5.45], look: [0, 0.2, 0] },
   seneca: { pos: [0, 0.78, 5.45], look: [0, 0.2, 0] },
   marcus: { pos: [0, 0.75, 5.35], look: [0, 0.2, 0] },

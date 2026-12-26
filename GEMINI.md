@@ -25,7 +25,8 @@
 - **Chữ phụ (Đá vôi mờ / Limestone):** `#928B7E`
 - **Điểm nhấn thần thoại (Vàng đồng cổ / Burnished Bronze):** `#C8A96A`
 - **Ánh sáng điểm (Torch Glow):** `#E6C27A`
-- **Ánh sáng Tam Trụ (Pillar Accents):**
+- **Ánh sáng Tứ Trụ (Pillar Accents):**
+  - Zeno xứ Citium: Đồng xanh cổ `#7FA69A`
   - Epictetus: Bạch kim lạnh `#D8DEE9`
   - Seneca: Hổ phách `#D48C46`
   - Marcus Aurelius: Vàng hoàng gia `#C8A96A`

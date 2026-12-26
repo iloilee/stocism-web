@@ -4,9 +4,10 @@ import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { getStageOffsetX, sceneState, type SceneStage } from '../sceneState';
 
-type PhilosopherKey = 'epictetus' | 'seneca' | 'marcus';
+type PhilosopherKey = 'zeno' | 'epictetus' | 'seneca' | 'marcus';
 
 const MODEL_PATHS: Record<PhilosopherKey, string> = {
+  zeno: '/models/zeno.glb',
   epictetus: '/models/epictetus.glb',
   seneca: '/models/seneca.glb',
   marcus: '/models/marcus.glb',
@@ -115,6 +116,7 @@ function LoadedBust({ url, marbleMaterial }: LoadedBustProps) {
 export function MythicPedestal() {
   const rootRef = useRef<THREE.Group>(null);
   const heroGroupRef = useRef<THREE.Group>(null);
+  const zenoGroupRef = useRef<THREE.Group>(null);
   const epictetusGroupRef = useRef<THREE.Group>(null);
   const senecaGroupRef = useRef<THREE.Group>(null);
   const marcusGroupRef = useRef<THREE.Group>(null);
@@ -124,6 +126,7 @@ export function MythicPedestal() {
   const armillaryInnerRef = useRef<THREE.Mesh>(null);
 
   const [availableGlb, setAvailableGlb] = useState<Record<PhilosopherKey, boolean>>({
+    zeno: false,
     epictetus: false,
     seneca: false,
     marcus: false,
@@ -133,13 +136,14 @@ export function MythicPedestal() {
   useEffect(() => {
     let mounted = true;
     (async () => {
-      const [ep, se, ma] = await Promise.all([
+      const [ze, ep, se, ma] = await Promise.all([
+        checkGlbExists(MODEL_PATHS.zeno),
         checkGlbExists(MODEL_PATHS.epictetus),
         checkGlbExists(MODEL_PATHS.seneca),
         checkGlbExists(MODEL_PATHS.marcus),
       ]);
       if (mounted) {
-        setAvailableGlb({ epictetus: ep, seneca: se, marcus: ma });
+        setAvailableGlb({ zeno: ze, epictetus: ep, seneca: se, marcus: ma });
       }
     })();
     return () => {
@@ -167,6 +171,13 @@ export function MythicPedestal() {
       roughness: 0.28,
       metalness: 0.88,
     });
+    const verdigris = new THREE.MeshStandardMaterial({
+      color: new THREE.Color('#7FA69A'),
+      roughness: 0.28,
+      metalness: 0.84,
+      emissive: new THREE.Color('#7FA69A'),
+      emissiveIntensity: 0.08,
+    });
     const platinum = new THREE.MeshStandardMaterial({
       color: new THREE.Color('#D8DEE9'),
       roughness: 0.24,
@@ -187,7 +198,7 @@ export function MythicPedestal() {
       roughness: 0.22,
       metalness: 0.35,
     });
-    return { marble, sculptMarble, bronze, platinum, amber, obsidianCore };
+    return { marble, sculptMarble, bronze, verdigris, platinum, amber, obsidianCore };
   }, [marbleTexture]);
 
   useEffect(() => {
@@ -196,6 +207,7 @@ export function MythicPedestal() {
       materials.marble.dispose();
       materials.sculptMarble.dispose();
       materials.bronze.dispose();
+      materials.verdigris.dispose();
       materials.platinum.dispose();
       materials.amber.dispose();
       materials.obsidianCore.dispose();
@@ -238,12 +250,14 @@ export function MythicPedestal() {
     // Cross-scale assemblies smoothly based on activeStage
     const isHero = stage === 'hero' || stage === 'practice';
     const showGlbForStage =
+      (stage === 'zeno' && availableGlb.zeno) ||
       (stage === 'epictetus' && availableGlb.epictetus) ||
       (stage === 'seneca' && availableGlb.seneca) ||
       (stage === 'marcus' && availableGlb.marcus);
 
     const targets: Array<[THREE.Group | null, boolean]> = [
       [heroGroupRef.current, isHero && !showGlbForStage],
+      [zenoGroupRef.current, stage === 'zeno' && !availableGlb.zeno],
       [epictetusGroupRef.current, stage === 'epictetus' && !availableGlb.epictetus],
       [senecaGroupRef.current, stage === 'seneca' && !availableGlb.seneca],
       [marcusGroupRef.current, stage === 'marcus' && !availableGlb.marcus],
@@ -263,13 +277,15 @@ export function MythicPedestal() {
   });
 
   const activeGlbKey: PhilosopherKey | null =
-    activeStageSnap === 'epictetus' && availableGlb.epictetus
-      ? 'epictetus'
-      : activeStageSnap === 'seneca' && availableGlb.seneca
-        ? 'seneca'
-        : activeStageSnap === 'marcus' && availableGlb.marcus
-          ? 'marcus'
-          : null;
+    activeStageSnap === 'zeno' && availableGlb.zeno
+      ? 'zeno'
+      : activeStageSnap === 'epictetus' && availableGlb.epictetus
+        ? 'epictetus'
+        : activeStageSnap === 'seneca' && availableGlb.seneca
+          ? 'seneca'
+          : activeStageSnap === 'marcus' && availableGlb.marcus
+            ? 'marcus'
+            : null;
 
   return (
     <group ref={rootRef} position={[0, -0.35, 0]}>
@@ -322,7 +338,23 @@ export function MythicPedestal() {
         </mesh>
       </group>
 
-      {/* 2. Epictetus: Unchained Concentric Platinum Rings */}
+      {/* 2. Zeno of Citium: Stoa Poikile Portico & Maritime Compass */}
+      <group ref={zenoGroupRef} position={[0, 0.65, 0]} scale={0.0001} visible={false}>
+        <mesh material={materials.verdigris} castShadow>
+          <cylinderGeometry args={[0.24, 0.28, 1.15, 16]} />
+        </mesh>
+        <mesh material={materials.bronze} rotation={[Math.PI / 2, 0, 0]} castShadow>
+          <torusGeometry args={[0.88, 0.028, 18, 64]} />
+        </mesh>
+        <mesh material={materials.verdigris} rotation={[0.4, 0.5, 0]} castShadow>
+          <torusGeometry args={[1.14, 0.02, 16, 64]} />
+        </mesh>
+        <mesh material={materials.obsidianCore} position={[0, 0.72, 0]} castShadow>
+          <octahedronGeometry args={[0.22, 0]} />
+        </mesh>
+      </group>
+
+      {/* 3. Epictetus: Unchained Concentric Platinum Rings */}
       <group ref={epictetusGroupRef} position={[0, 0.65, 0]} scale={0.0001} visible={false}>
         <mesh material={materials.platinum} castShadow>
           <torusGeometry args={[0.62, 0.032, 20, 64]} />
