@@ -21,7 +21,7 @@ gsap.registerPlugin(ScrollTrigger);
 type PracticeTab = 'council' | 'dichotomy' | 'memento' | 'journal';
 
 const PRACTICE_TABS: Array<{ id: PracticeTab; roman: string; label: string }> = [
-  { id: 'council', roman: 'I', label: 'Hội Đồng Tam Trụ' },
+  { id: 'council', roman: 'I', label: 'Hội Đồng Tứ Trụ' },
   { id: 'dichotomy', roman: 'II', label: 'Lưỡng Phân Kiểm Soát' },
   { id: 'memento', roman: 'III', label: 'Lịch Memento Mori' },
   { id: 'journal', roman: 'IV', label: 'Nhật Ký Thành Trì' },

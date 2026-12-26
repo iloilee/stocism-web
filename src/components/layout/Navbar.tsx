@@ -1,6 +1,6 @@
 const NAV_ITEMS = [
   { href: '#hero', label: 'Đền Stoa' },
-  { href: '#tam-tru', label: 'Tam Trụ' },
+  { href: '#tu-tru', label: 'Tứ Trụ' },
   { href: '#thuc-hanh', label: 'Thực Hành' },
   { href: '#tu-duc', label: 'Tứ Đức' },
 ];

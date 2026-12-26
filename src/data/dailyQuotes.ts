@@ -43,7 +43,7 @@ export interface StoicQuote {
   id: string;
   roman: string;
   virtue: VirtueKey;
-  author: 'Epictetus' | 'Seneca' | 'Marcus Aurelius';
+  author: 'Zeno xứ Citium' | 'Epictetus' | 'Seneca' | 'Marcus Aurelius';
   source: string;
   text: string;
   reflection: string;
@@ -78,8 +78,17 @@ export const STOIC_QUOTES: StoicQuote[] = [
     reflection: 'Giá trị của triết lý nằm ở từng quyết định nhỏ lúc ta mệt mỏi nhất.',
   },
   {
-    id: 'c1',
+    id: 'w4',
     roman: 'IV',
+    virtue: 'wisdom',
+    author: 'Zeno xứ Citium',
+    source: 'Diogenes Laertius · Quyển VII',
+    text: 'Chúng ta có hai tai và một miệng là để lắng nghe nhiều gấp đôi nói.',
+    reflection: 'Trí tuệ bắt đầu từ sự tĩnh lặng biết quan sát trước khi vội vã phán xét.',
+  },
+  {
+    id: 'c1',
+    roman: 'V',
     virtue: 'courage',
     author: 'Seneca',
     source: 'Epistulae Morales · Thư 13',
@@ -88,7 +97,7 @@ export const STOIC_QUOTES: StoicQuote[] = [
   },
   {
     id: 'c2',
-    roman: 'V',
+    roman: 'VI',
     virtue: 'courage',
     author: 'Marcus Aurelius',
     source: 'Meditations · Quyển V',
@@ -97,7 +106,7 @@ export const STOIC_QUOTES: StoicQuote[] = [
   },
   {
     id: 'c3',
-    roman: 'VI',
+    roman: 'VII',
     virtue: 'courage',
     author: 'Epictetus',
     source: 'Discourses · Quyển I',
@@ -105,8 +114,17 @@ export const STOIC_QUOTES: StoicQuote[] = [
     reflection: 'Không ai rèn được bản lĩnh chỉ bằng những lời tuyên bố khi trời yên biển lặng.',
   },
   {
+    id: 'c4',
+    roman: 'VIII',
+    virtue: 'courage',
+    author: 'Zeno xứ Citium',
+    source: 'Diogenes Laertius · Quyển VII',
+    text: 'Ta đã có một chuyến hải trình may mắn khi con tàu bị đắm.',
+    reflection: 'Mất sạch tài sản bên ngoài lại là cơ hội để ta tìm thấy gia tài bất khả xâm phạm bên trong.',
+  },
+  {
     id: 'j1',
-    roman: 'VII',
+    roman: 'IX',
     virtue: 'justice',
     author: 'Marcus Aurelius',
     source: 'Meditations · Quyển IX',
@@ -115,7 +133,7 @@ export const STOIC_QUOTES: StoicQuote[] = [
   },
   {
     id: 'j2',
-    roman: 'VIII',
+    roman: 'X',
     virtue: 'justice',
     author: 'Seneca',
     source: 'Epistulae Morales · Thư 95',
@@ -124,7 +142,7 @@ export const STOIC_QUOTES: StoicQuote[] = [
   },
   {
     id: 'j3',
-    roman: 'IX',
+    roman: 'XI',
     virtue: 'justice',
     author: 'Epictetus',
     source: 'Enchiridion · Chương 42',
@@ -132,8 +150,17 @@ export const STOIC_QUOTES: StoicQuote[] = [
     reflection: 'Hiểu gốc rễ sai lầm của người khác giúp ta giữ lòng công minh thay vì nuôi hận thù.',
   },
   {
+    id: 'j4',
+    roman: 'XII',
+    virtue: 'justice',
+    author: 'Zeno xứ Citium',
+    source: 'Plutarch · De Alexandri Magni Fortuna',
+    text: 'Mọi người đều là công dân của một cộng đồng chung, sống dưới một trật tự lý trí duy nhất.',
+    reflection: 'Vượt qua ranh giới thân phận để đối xử với tha nhân bằng sự công bằng và tôn trọng.',
+  },
+  {
     id: 't1',
-    roman: 'X',
+    roman: 'XIII',
     virtue: 'temperance',
     author: 'Seneca',
     source: 'Epistulae Morales · Thư 2',
@@ -142,7 +169,7 @@ export const STOIC_QUOTES: StoicQuote[] = [
   },
   {
     id: 't2',
-    roman: 'XI',
+    roman: 'XIV',
     virtue: 'temperance',
     author: 'Marcus Aurelius',
     source: 'Meditations · Quyển VII',
@@ -151,12 +178,21 @@ export const STOIC_QUOTES: StoicQuote[] = [
   },
   {
     id: 't3',
-    roman: 'XII',
+    roman: 'XV',
     virtue: 'temperance',
     author: 'Epictetus',
     source: 'Enchiridion · Chương 33',
     text: 'Hãy giữ sự im lặng phần lớn thời gian; chỉ nói những điều cần thiết và bằng ít lời nhất.',
     reflection: 'Kiểm soát lời nói là bước tập dượt đầu tiên để làm chủ tâm trí.',
+  },
+  {
+    id: 't4',
+    roman: 'XVI',
+    virtue: 'temperance',
+    author: 'Zeno xứ Citium',
+    source: 'Stobaeus · Eclogae II',
+    text: 'Hạnh phúc là dòng chảy êm đềm của đời sống.',
+    reflection: 'Tiết độ giúp tâm hồn không chao đảo trước được mất, giữ nhịp sống phẳng lặng như mặt hồ.',
   },
 ];
 

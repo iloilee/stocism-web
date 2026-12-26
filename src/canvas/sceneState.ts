@@ -1,7 +1,8 @@
-export type SceneStage = 'hero' | 'epictetus' | 'seneca' | 'marcus' | 'practice';
+export type SceneStage = 'hero' | 'zeno' | 'epictetus' | 'seneca' | 'marcus' | 'practice';
 
 export const STAGE_ACCENTS: Record<SceneStage, string> = {
   hero: '#E6C27A',
+  zeno: '#7FA69A',
   epictetus: '#D8DEE9',
   seneca: '#D48C46',
   marcus: '#C8A96A',
@@ -10,9 +11,10 @@ export const STAGE_ACCENTS: Record<SceneStage, string> = {
 
 export const STAGE_OFFSET_X: Record<SceneStage, number> = {
   hero: 0,
-  epictetus: 1.55,
-  seneca: -1.55,
-  marcus: 1.55,
+  zeno: 1.55,
+  epictetus: -1.55,
+  seneca: 1.55,
+  marcus: -1.55,
   practice: 0,
 };
 
