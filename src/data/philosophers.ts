@@ -23,7 +23,7 @@ export const PHILOSOPHERS: PhilosopherPillar[] = [
     accent: '#7FA69A',
     work: 'Stoa Poikile (Hành Lang Đa Sắc · Athens)',
     biography:
-      'Từng là một thương nhân Phoenicia giàu có, Zeno bị đắm tàu mất sạch gia sản và dạt vào Athens. Chính biến cố trắng tay đó đã đưa ông đến với triết học, để rồi tại hành lang đa sắc Stoa Poikile, ông khai sinh Chủ nghĩa Khắc Kỷ — đặt nền móng cho một trường phái tồn tại hơn năm thế kỷ.',
+      'Từng là một thương nhân Phoenicia giàu có, Zeno bị đắm tàu mất sạch gia sản và dạt vào Athens. Chính biến cố trắng tay đó đã đưa ông đến với triết học, để rồi tại hành lang đa sắc Stoa Poikile, ông khai sinh Chủ nghĩa Khắc Kỷ — đặt nền móng cho một trường phái tồn tại hơn năm thế\u00A0kỷ.',
     principles: [
       'Sống thuận theo tự nhiên (Secundum Naturam): Hòa hợp lý trí cá nhân với trật tự vận hành của vũ trụ.',
       'Dòng chảy êm đềm của đời sống (Euroia Biou): Hạnh phúc đích thực đến từ sự an nhiên nội tại, không lệ thuộc vào của cải hay vận may.',
