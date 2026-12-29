@@ -88,7 +88,7 @@ export function ThreePillarsScroll() {
                   {pillar.archetype}
                 </p>
 
-                <p className="mt-5 font-serif text-base leading-[1.8] text-alabaster/90">
+                <p className="mt-5 font-serif text-base leading-[1.8] text-pretty text-alabaster/90">
                   {pillar.biography}
                 </p>
 

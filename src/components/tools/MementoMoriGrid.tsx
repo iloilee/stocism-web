@@ -4,12 +4,18 @@ const TOTAL_YEARS = 80;
 const WEEKS_PER_YEAR = 52;
 const TOTAL_WEEKS = TOTAL_YEARS * WEEKS_PER_YEAR; // 4,160 weeks
 const STORAGE_KEY = 'stoa_birthdate_v1';
+const DEFAULT_BIRTHDATE = '2004-10-21';
+const LEGACY_DEFAULT_BIRTHDATE = '1996-01-01';
 
 function loadBirthdate(): string {
   try {
-    return localStorage.getItem(STORAGE_KEY) ?? '1996-01-01';
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved || saved === LEGACY_DEFAULT_BIRTHDATE) {
+      return DEFAULT_BIRTHDATE;
+    }
+    return saved;
   } catch {
-    return '1996-01-01';
+    return DEFAULT_BIRTHDATE;
   }
 }
 
