@@ -1,26 +1,53 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Component, Suspense, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
-import { getStageOffsetX, sceneState, type SceneStage } from '../sceneState';
+import { getStageOffsetX, sceneState } from '../sceneState';
 
 type PhilosopherKey = 'zeno' | 'epictetus' | 'seneca' | 'marcus';
 
+const DRACO_DECODER_PATH = '/draco/';
+const MODEL_VERSION = '2';
+
+useGLTF.setDecoderPath(DRACO_DECODER_PATH);
+
 const MODEL_PATHS: Record<PhilosopherKey, string> = {
-  zeno: '/models/zeno.glb',
-  epictetus: '/models/epictetus.glb',
-  seneca: '/models/seneca.glb',
-  marcus: '/models/marcus.glb',
+  zeno: `/models/zeno.glb?v=${MODEL_VERSION}`,
+  epictetus: `/models/epictetus.glb?v=${MODEL_VERSION}`,
+  seneca: `/models/seneca.glb?v=${MODEL_VERSION}`,
+  marcus: `/models/marcus.glb?v=${MODEL_VERSION}`,
 };
 
-async function checkGlbExists(url: string): Promise<boolean> {
-  try {
-    const res = await fetch(url, { method: 'HEAD' });
-    if (!res.ok) return false;
-    const ct = res.headers.get('content-type') ?? '';
-    return !ct.includes('text/html');
-  } catch {
-    return false;
+const PHILOSOPHER_ORDER: PhilosopherKey[] = ['zeno', 'epictetus', 'seneca', 'marcus'];
+
+for (const key of PHILOSOPHER_ORDER) {
+  useGLTF.preload(MODEL_PATHS[key], DRACO_DECODER_PATH);
+}
+
+interface BustErrorBoundaryProps {
+  onError: () => void;
+  children: ReactNode;
+}
+
+class BustErrorBoundary extends Component<
+  BustErrorBoundaryProps,
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch() {
+    this.props.onError();
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return null;
+    }
+    return this.props.children;
   }
 }
 
@@ -76,13 +103,16 @@ function createDarkMarbleTexture(): THREE.CanvasTexture {
 }
 
 interface LoadedBustProps {
+  philosopherKey: PhilosopherKey;
   url: string;
   marbleMaterial: THREE.MeshStandardMaterial;
+  onLoaded: (key: PhilosopherKey) => void;
 }
 
-function LoadedBust({ url, marbleMaterial }: LoadedBustProps) {
-  const { scene } = useGLTF(url);
-  const groupRef = useRef<THREE.Group>(null);
+function LoadedBust({ philosopherKey, url, marbleMaterial, onLoaded }: LoadedBustProps) {
+  const { scene } = useGLTF(url, DRACO_DECODER_PATH);
+  const scaleGroupRef = useRef<THREE.Group>(null);
+  const swayGroupRef = useRef<THREE.Group>(null);
   const elapsedRef = useRef(0);
 
   const cloned = useMemo(() => {
@@ -98,17 +128,33 @@ function LoadedBust({ url, marbleMaterial }: LoadedBustProps) {
     return copy;
   }, [scene, marbleMaterial]);
 
+  useEffect(() => {
+    onLoaded(philosopherKey);
+  }, [onLoaded, philosopherKey]);
+
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
-    elapsedRef.current += dt;
-    if (groupRef.current) {
-      groupRef.current.rotation.y = Math.sin(elapsedRef.current * 0.35) * 0.14;
+    const group = scaleGroupRef.current;
+    if (!group) return;
+
+    const isActive = sceneState.activeStage === philosopherKey;
+    const goal = isActive ? 1 : 0.0001;
+    const scaleDamp = 1 - Math.exp(-5.0 * dt);
+    const next = group.scale.x + (goal - group.scale.x) * scaleDamp;
+    group.scale.setScalar(next);
+    group.visible = next > 0.01;
+
+    if (group.visible && swayGroupRef.current) {
+      elapsedRef.current += dt;
+      swayGroupRef.current.rotation.y = Math.sin(elapsedRef.current * 0.35) * 0.14;
     }
   });
 
   return (
-    <group ref={groupRef} position={[0, -0.94, 0]}>
-      <primitive object={cloned} />
+    <group ref={scaleGroupRef} scale={0.0001} visible={false}>
+      <group ref={swayGroupRef} position={[0, -0.94, 0]}>
+        <primitive object={cloned} />
+      </group>
     </group>
   );
 }
@@ -125,30 +171,25 @@ export function MythicPedestal() {
   const armillaryMidRef = useRef<THREE.Mesh>(null);
   const armillaryInnerRef = useRef<THREE.Mesh>(null);
 
-  const [availableGlb, setAvailableGlb] = useState<Record<PhilosopherKey, boolean>>({
+  const [loadedGlb, setLoadedGlb] = useState<Record<PhilosopherKey, boolean>>({
     zeno: false,
     epictetus: false,
     seneca: false,
     marcus: false,
   });
-  const [activeStageSnap, setActiveStageSnap] = useState<SceneStage>('hero');
+  const [failedGlb, setFailedGlb] = useState<Record<PhilosopherKey, boolean>>({
+    zeno: false,
+    epictetus: false,
+    seneca: false,
+    marcus: false,
+  });
 
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      const [ze, ep, se, ma] = await Promise.all([
-        checkGlbExists(MODEL_PATHS.zeno),
-        checkGlbExists(MODEL_PATHS.epictetus),
-        checkGlbExists(MODEL_PATHS.seneca),
-        checkGlbExists(MODEL_PATHS.marcus),
-      ]);
-      if (mounted) {
-        setAvailableGlb({ zeno: ze, epictetus: ep, seneca: se, marcus: ma });
-      }
-    })();
-    return () => {
-      mounted = false;
-    };
+  const handleLoaded = useCallback((key: PhilosopherKey) => {
+    setLoadedGlb((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
+  }, []);
+
+  const handleError = useCallback((key: PhilosopherKey) => {
+    setFailedGlb((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
   }, []);
 
   const marbleTexture = useMemo(() => createDarkMarbleTexture(), []);
@@ -217,9 +258,6 @@ export function MythicPedestal() {
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
     const stage = sceneState.activeStage;
-    if (stage !== activeStageSnap) {
-      setActiveStageSnap(stage);
-    }
 
     // Clamped dignified pointer parallax + horizontal stage framing on pedestal root
     if (rootRef.current) {
@@ -247,20 +285,16 @@ export function MythicPedestal() {
       armillaryInnerRef.current.rotation.x += dt * 0.26;
     }
 
-    // Cross-scale assemblies smoothly based on activeStage
+    // Cross-scale procedural assemblies smoothly; keep visible as placeholder until GLB is ready
     const isHero = stage === 'hero' || stage === 'practice';
-    const showGlbForStage =
-      (stage === 'zeno' && availableGlb.zeno) ||
-      (stage === 'epictetus' && availableGlb.epictetus) ||
-      (stage === 'seneca' && availableGlb.seneca) ||
-      (stage === 'marcus' && availableGlb.marcus);
+    const isGlbReady = (key: PhilosopherKey) => loadedGlb[key] && !failedGlb[key];
 
     const targets: Array<[THREE.Group | null, boolean]> = [
-      [heroGroupRef.current, isHero && !showGlbForStage],
-      [zenoGroupRef.current, stage === 'zeno' && !availableGlb.zeno],
-      [epictetusGroupRef.current, stage === 'epictetus' && !availableGlb.epictetus],
-      [senecaGroupRef.current, stage === 'seneca' && !availableGlb.seneca],
-      [marcusGroupRef.current, stage === 'marcus' && !availableGlb.marcus],
+      [heroGroupRef.current, isHero],
+      [zenoGroupRef.current, stage === 'zeno' && !isGlbReady('zeno')],
+      [epictetusGroupRef.current, stage === 'epictetus' && !isGlbReady('epictetus')],
+      [senecaGroupRef.current, stage === 'seneca' && !isGlbReady('seneca')],
+      [marcusGroupRef.current, stage === 'marcus' && !isGlbReady('marcus')],
     ];
 
     const scaleDamp = 1 - Math.exp(-5.0 * dt);
@@ -275,17 +309,6 @@ export function MythicPedestal() {
       }
     }
   });
-
-  const activeGlbKey: PhilosopherKey | null =
-    activeStageSnap === 'zeno' && availableGlb.zeno
-      ? 'zeno'
-      : activeStageSnap === 'epictetus' && availableGlb.epictetus
-        ? 'epictetus'
-        : activeStageSnap === 'seneca' && availableGlb.seneca
-          ? 'seneca'
-          : activeStageSnap === 'marcus' && availableGlb.marcus
-            ? 'marcus'
-            : null;
 
   return (
     <group ref={rootRef} position={[0, -0.35, 0]}>
@@ -305,11 +328,20 @@ export function MythicPedestal() {
         </mesh>
       </group>
 
-      {/* Optional real .glb bust when placed in public/models/ */}
-      {activeGlbKey && (
-        <Suspense fallback={null}>
-          <LoadedBust url={MODEL_PATHS[activeGlbKey]} marbleMaterial={materials.sculptMarble} />
-        </Suspense>
+      {/* Preloaded museum .glb busts kept mounted for instant cross-scale transitions */}
+      {PHILOSOPHER_ORDER.map((key) =>
+        failedGlb[key] ? null : (
+          <BustErrorBoundary key={key} onError={() => handleError(key)}>
+            <Suspense fallback={null}>
+              <LoadedBust
+                philosopherKey={key}
+                url={MODEL_PATHS[key]}
+                marbleMaterial={materials.sculptMarble}
+                onLoaded={handleLoaded}
+              />
+            </Suspense>
+          </BustErrorBoundary>
+        )
       )}
 
       {/* 1. Hero / Practice: Classical Bronze Armillary Sphere */}
